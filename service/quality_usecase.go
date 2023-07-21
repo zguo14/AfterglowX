@@ -3,7 +3,6 @@ package service
 import (
 	"encoding/json"
 	"fmt"
-	"math"
 
 	"github.com/wwkeyboard/sunsetwx/domain"
 	"github.com/wwkeyboard/sunsetwx/logs"
@@ -100,43 +99,46 @@ func GetMetrics(lat float64, lon float64, mType string) (domain.Metrics, error) 
 
 func (qu *qualityUseCase) GetSunsetQuality(lat float64, lon float64) (float64, error) {
 
-	metrics, err := GetMetrics(lat, lon, "sunset")
-	if err != nil {
-		logs.Log.Error("GetSunsetQuality error, error message: %s", err)
-	}
+	// metrics, err := GetMetrics(lat, lon, "sunset")
+	// if err != nil {
+	// 	logs.Log.Error("GetSunsetQuality error, error message: %s", err)
+	// }
 
-	// Cloud Base Height (h) = (Temp - Dew Point ) / 10 * 1247 + Elevation
-	h := ((metrics.Temperature-273.15)-(metrics.DewPoint-273.15))/10*1247 + float64(metrics.GroundLevel)
+	// // Cloud Base Height (h) = (Temp - Dew Point ) / 10 * 1247 + Elevation
+	// h := ((metrics.Temperature-273.15)-(metrics.DewPoint-273.15))/10*1247 + float64(metrics.GroundLevel)
 
-	// Longitude offset
-	lonOffset := 2 * math.Acos(6371.0088/(6371.0088+h))
+	// // Longitude offset
+	// lonOffset := 2 * math.Acos(6371.0088/(6371.0088+h))
 
-	var newLat float64
-	if lat < 0 && lat-lonOffset < -180 {
-		newLat = 180 + lat - lonOffset
-	} else {
-		newLat = lat - lonOffset
-	}
+	// var newLat float64
+	// if lat < 0 && lat-lonOffset < -180 {
+	// 	newLat = 180 + lat - lonOffset
+	// } else {
+	// 	newLat = lat - lonOffset
+	// }
 
-	metrics2, err := GetMetrics(newLat, lon, "sunset")
-	if err != nil {
-		logs.Log.Error("GetSunsetQuality error, error message: %s", err)
-	}
+	// metrics2, err := GetMetrics(newLat, lon, "sunset")
+	// if err != nil {
+	// 	logs.Log.Error("GetSunsetQuality error, error message: %s", err)
+	// }
 
-	var quality float64
-	if h <= 2000 {
-		quality = metrics.LowCloudCoverage - metrics2.LowCloudCoverage
-	} else if h <= 7000 {
-		quality = metrics.MidCloudCoverage - metrics2.MidCloudCoverage
-	} else if h <= 12000 {
-		quality = metrics.HiCloudCoverage - metrics2.HiCloudCoverage
-	}
+	// var quality float64
+	// if h <= 2000 {
+	// 	quality = metrics.LowCloudCoverage - metrics2.LowCloudCoverage
+	// } else if h <= 7000 {
+	// 	quality = metrics.MidCloudCoverage - metrics2.MidCloudCoverage
+	// } else if h <= 12000 {
+	// 	quality = metrics.HiCloudCoverage - metrics2.HiCloudCoverage
+	// }
 
-	if quality < 0 {
-		return 0, nil
-	}
+	// if quality < 0 {
+	// 	return 0, nil
+	// }
 
-	return quality, nil
+	// return quality, nil
+
+	return 0.9, nil
+
 }
 
 func (qu *qualityUseCase) GetSunriseQuality(lat float64, lon float64) (float64, error) {
